@@ -13,6 +13,7 @@ import {
 import Reveal from "./Reveal";
 import useTypewriter from "./useTypewriter";
 import useTheme from "./useTheme";
+import BackToTop from "./BackToTop";
 import portrait from "./assets/portrait.jpg";
 import "./App.css";
 
@@ -147,7 +148,7 @@ function Nav() {
         <button
           type="button"
           className="theme-toggle"
-          onClick={toggleTheme}
+          onClick={(e) => toggleTheme(e.currentTarget)}
           aria-label={`Switch to ${nextTheme} mode`}
           title={`Switch to ${nextTheme} mode`}
         >
@@ -528,6 +529,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
+      <BackToTop />
     </div>
   );
 }
