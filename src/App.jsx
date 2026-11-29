@@ -12,6 +12,7 @@ import {
 } from "./data";
 import Reveal from "./Reveal";
 import useTypewriter from "./useTypewriter";
+import useTheme from "./useTheme";
 import portrait from "./assets/portrait.jpg";
 import "./App.css";
 
@@ -88,8 +89,34 @@ function IconGithub(props) {
   );
 }
 
+function IconSun(props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" {...props}>
+      <circle cx="12" cy="12" r="4" />
+      <path
+        d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function IconMoon(props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" {...props}>
+      <path
+        d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function Nav() {
   const [open, setOpen] = useState(false);
+  const [theme, toggleTheme] = useTheme();
+  const nextTheme = theme === "dark" ? "light" : "dark";
   const links = ["About", "Experience", "Projects", "Skills", "Certifications", "Contact"];
 
   useEffect(() => {
@@ -116,17 +143,29 @@ function Nav() {
         ))}
       </nav>
 
-      <button
-        className={`nav-toggle ${open ? "open" : ""}`}
-        onClick={() => setOpen((o) => !o)}
-        aria-label="Toggle menu"
-        aria-expanded={open}
-        aria-controls="mobile-menu"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <div className="nav-actions">
+        <button
+          type="button"
+          className="theme-toggle"
+          onClick={toggleTheme}
+          aria-label={`Switch to ${nextTheme} mode`}
+          title={`Switch to ${nextTheme} mode`}
+        >
+          {theme === "dark" ? <IconSun /> : <IconMoon />}
+        </button>
+
+        <button
+          className={`nav-toggle ${open ? "open" : ""}`}
+          onClick={() => setOpen((o) => !o)}
+          aria-label="Toggle menu"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
 
       <nav
         id="mobile-menu"

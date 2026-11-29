@@ -13,6 +13,18 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0e1416" media="(prefers-color-scheme: dark)" />
+    <script>
+      // Apply a theme chosen with the toggle before first paint (no flash).
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") {
+          document.documentElement.dataset.theme = t;
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+            m.content = t === "dark" ? "#0e1416" : "#ffffff";
+          });
+        }
+      } catch (e) {}
+    </script>
     <link rel="canonical" href="https://abdul-samad-portfolio-lilac.vercel.app/" />
 
     <!-- Open Graph -->
