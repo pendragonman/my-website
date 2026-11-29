@@ -5,7 +5,7 @@ export const profile = {
   phone: "0904 454 6360",
   phoneIntl: "+2349044546360",
   email: "abdussamadowoseni28@gmail.com",
-  linkedin: "https://linkedin.com/in/abdul-samad-owoseni",
+  linkedin: "https://www.linkedin.com/in/abdul-samad-owoseni-0234a225b",
   github: "https://github.com/pendragonman",
   resumeUrl: "/Abdul-Samad_Owoseni_CV.pdf",
   summary:

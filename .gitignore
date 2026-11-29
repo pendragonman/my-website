@@ -25,3 +25,7 @@ dist-ssr
 
 .vercel
 .env*
+
+# LaTeX build output (cv.tex is committed, the rest is regenerated)
+cv/*
+!cv/cv.tex

@@ -1,0 +1,67 @@
+name: Build CV
+
+# Rebuilds the LaTeX CV from src/data.js so the downloadable PDF always
+# matches the website. On main it commits the new PDF, and that commit
+# triggers the normal Vercel deploy. On pull requests it only checks that
+# the CV still compiles and uploads the PDF for preview.
+on:
+  push:
+    branches: [main]
+    paths:
+      - src/data.js
+      - scripts/generate-cv.mjs
+      - .github/workflows/cv.yml
+  pull_request:
+    paths:
+      - src/data.js
+      - scripts/generate-cv.mjs
+      - .github/workflows/cv.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cv-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate cv.tex from src/data.js
+        run: node scripts/generate-cv.mjs
+
+      - name: Compile PDF
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: cv
+          root_file: cv.tex
+
+      - name: Copy PDF into the site
+        run: cp cv/cv.pdf public/Abdul-Samad_Owoseni_CV.pdf
+
+      - name: Upload PDF for preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: cv
+          path: public/Abdul-Samad_Owoseni_CV.pdf
+
+      - name: Commit updated CV
+        if: github.event_name != 'pull_request'
+        run: |
+          git add cv/cv.tex public/Abdul-Samad_Owoseni_CV.pdf
+          if git diff --cached --quiet; then
+            echo "CV unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(cv): rebuild CV from src/data.js"
+          git push
