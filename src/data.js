@@ -3,6 +3,7 @@ export const profile = {
   title: "Data Analyst & Data Engineering Enthusiast",
   location: "Lagos, Nigeria",
   phone: "0904 454 6360",
+  phoneIntl: "+2349044546360",
   email: "abdussamadowoseni28@gmail.com",
   linkedin: "https://linkedin.com/in/abdul-samad-owoseni",
   resumeUrl: "/Abdul-Samad_Owoseni_CV.pdf",

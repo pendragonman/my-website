@@ -184,7 +184,7 @@
   display: none;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 760px) {
   .nav-links-desktop {
     display: none;
   }
@@ -216,7 +216,7 @@
   }
 
   .nav-dropdown.nav-dropdown-open {
-    max-height: 320px;
+    max-height: 420px;
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
@@ -952,4 +952,9 @@
   text-align: center;
   color: var(--text);
   font-size: 13px;
+}
+
+/* Skip-link target: focusable for keyboard users, no visible ring */
+#main:focus {
+  outline: none;
 }

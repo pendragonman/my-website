@@ -78,7 +78,7 @@ function IconLinkedin(props) {
 
 function Nav() {
   const [open, setOpen] = useState(false);
-  const links = ["About", "Experience", "Projects", "Skills", "Contact"];
+  const links = ["About", "Experience", "Projects", "Skills", "Certifications", "Contact"];
 
   useEffect(() => {
     if (!open) return;
@@ -415,7 +415,7 @@ function Contact() {
             <IconMail />
           </a>
           <a
-            href={`tel:${profile.phone.replace(/\s/g, "")}`}
+            href={`tel:${profile.phoneIntl}`}
             className="contact-icon"
             aria-label="Call"
             title={profile.phone}
@@ -455,7 +455,7 @@ function App() {
         Skip to content
       </a>
       <Nav />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <Hero />
         <Highlights />
         <About />
