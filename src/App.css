@@ -1024,3 +1024,212 @@ button {
     transform: none;
   }
 }
+
+/* ---------- Back to top ---------- */
+.back-to-top {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 20;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+  box-shadow: 0 10px 26px -8px var(--accent), 0 0 0 1px var(--accent-border);
+  /* hidden state: sunk, shrunk and faded */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(24px) scale(0.6);
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease, visibility 0s linear 0.4s;
+}
+
+.back-to-top-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease, visibility 0s;
+  animation: back-to-top-glow 2.8s ease-in-out 0.5s infinite;
+}
+
+.back-to-top > svg {
+  grid-area: 1 / 1;
+}
+
+.back-to-top-ring {
+  width: 52px;
+  height: 52px;
+  transform: rotate(-90deg);
+}
+
+.back-to-top-track,
+.back-to-top-progress {
+  fill: none;
+  stroke-width: 2.5;
+}
+
+.back-to-top-track {
+  stroke: color-mix(in srgb, var(--on-accent) 22%, transparent);
+}
+
+.back-to-top-progress {
+  stroke: var(--on-accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.15s linear;
+}
+
+.back-to-top-arrow {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.25s ease;
+}
+
+.back-to-top:hover {
+  box-shadow: 0 14px 32px -8px var(--accent), 0 0 0 1px var(--accent-border);
+}
+
+.back-to-top:hover .back-to-top-arrow {
+  transform: translateY(-3px);
+}
+
+.back-to-top-visible:active {
+  transform: scale(0.9);
+  transition-duration: 0.08s;
+}
+
+@keyframes back-to-top-glow {
+  0%,
+  100% {
+    box-shadow: 0 10px 26px -8px var(--accent), 0 0 0 1px var(--accent-border);
+  }
+  50% {
+    box-shadow: 0 10px 34px -4px var(--accent), 0 0 0 6px var(--accent-bg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top,
+  .back-to-top-visible {
+    transform: none;
+    animation: none;
+  }
+}
+
+/* ---------- Theme switch animation ---------- */
+
+/* The new theme spreads out in a circle from the toggle (View Transitions).
+   --tx/--ty/--tr are set on <html> by useTheme just before switching. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--tx, 50%) var(--ty, 0));
+  }
+  to {
+    clip-path: circle(var(--tr, 150vmax) at var(--tx, 50%) var(--ty, 0));
+  }
+}
+
+/* The glow is its own full-screen layer, so it isn't clipped by the reveal
+   circle and keeps animating after the transition ends. It grows by
+   animating the gradient's size (a registered property), not by scaling
+   the layer, which would show the layer's rectangular edges. */
+@property --glow-size {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.theme-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  view-transition-name: theme-glow;
+  --glow-size: 0px;
+  animation: theme-glow 1.1s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+.theme-glow-light {
+  background: radial-gradient(
+    circle at var(--tx, 50%) var(--ty, 0),
+    rgba(255, 255, 255, 0.95) 0,
+    rgba(255, 246, 214, 0.7) calc(var(--glow-size) * 0.22),
+    rgba(94, 234, 212, 0.28) calc(var(--glow-size) * 0.55),
+    transparent var(--glow-size)
+  );
+}
+
+.theme-glow-dark {
+  background: radial-gradient(
+    circle at var(--tx, 50%) var(--ty, 0),
+    rgba(94, 234, 212, 0.55) 0,
+    rgba(45, 212, 191, 0.25) calc(var(--glow-size) * 0.26),
+    rgba(15, 118, 110, 0.12) calc(var(--glow-size) * 0.56),
+    transparent var(--glow-size)
+  );
+}
+
+@keyframes theme-glow {
+  0% {
+    opacity: 0;
+    --glow-size: 40px;
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    --glow-size: calc(var(--tr, 100vmax) * 1.3);
+  }
+}
+
+::view-transition-group(theme-glow),
+::view-transition-new(theme-glow),
+::view-transition-old(theme-glow) {
+  animation: none;
+}
+
+/* The toggle itself flares up when pressed */
+.theme-toggle-pulse {
+  animation: theme-toggle-pulse 0.9s ease-out;
+}
+
+@keyframes theme-toggle-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--accent);
+  }
+  30% {
+    box-shadow: 0 0 22px 8px var(--accent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) {
+    animation: none;
+  }
+  .theme-glow {
+    display: none;
+  }
+  .theme-toggle-pulse {
+    animation: none;
+  }
+}
