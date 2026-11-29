@@ -25,8 +25,30 @@ npm run preview  # serve the production build locally
 ## Editing content
 
 All site content lives in [`src/data.js`](src/data.js) — profile, highlights,
-stats, experience, projects, skills and certifications. To update the CV,
-replace `public/Abdul-Samad_Owoseni_CV.pdf` (keep the filename).
+stats, experience, projects, skills and certifications.
+
+## CV (generated automatically)
+
+The downloadable CV is built from the same `src/data.js`, so you never upload
+it by hand. Edit `src/data.js`, push to `main`, and the
+[Build CV](.github/workflows/cv.yml) GitHub Action:
+
+1. runs [`scripts/generate-cv.mjs`](scripts/generate-cv.mjs) to write
+   [`cv/cv.tex`](cv/cv.tex) (a LaTeX CV);
+2. compiles it to PDF;
+3. commits `cv/cv.tex` and `public/Abdul-Samad_Owoseni_CV.pdf`, which
+   triggers a Vercel deploy with the new CV.
+
+The CV uses the summary, experience, projects, education, skills,
+certifications and contact details. To change its layout, edit the template in
+`scripts/generate-cv.mjs` rather than `cv/cv.tex`, which is overwritten.
+
+To build it locally (needs a TeX distribution with `latexmk`):
+
+```sh
+npm run cv:tex   # just write cv/cv.tex
+npm run cv       # write cv.tex, compile, copy PDF into public/
+```
 
 Social/SEO metadata (Open Graph, Twitter card, JSON-LD) is in `index.html`;
 the social share image is `public/og.jpg`.

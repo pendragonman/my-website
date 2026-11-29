@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "cv:tex": "node scripts/generate-cv.mjs",
+    "cv": "npm run cv:tex && cd cv && latexmk -pdf -interaction=nonstopmode -halt-on-error cv.tex && cp cv.pdf ../public/Abdul-Samad_Owoseni_CV.pdf"
   },
   "dependencies": {
     "react": "^19.2.7",
