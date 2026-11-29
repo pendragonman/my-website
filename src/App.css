@@ -83,7 +83,6 @@
   top: 12px;
   background: var(--nav-bg);
   backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
   border: 1px solid var(--border);
   border-radius: 16px;
   z-index: 10;
@@ -202,7 +201,6 @@
     right: 0;
     background: var(--nav-bg);
     backdrop-filter: blur(16px) saturate(160%);
-    -webkit-backdrop-filter: blur(16px) saturate(160%);
     border: 1px solid var(--border);
     border-radius: 16px;
     overflow: hidden;
@@ -323,7 +321,6 @@
   white-space: nowrap;
   background: var(--nav-bg);
   backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--accent-border);
   color: var(--accent);
   font-size: 12px;
@@ -657,10 +654,6 @@ button {
 }
 
 /* Stats */
-.stats-section {
-  padding-top: 0;
-}
-
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -978,4 +971,13 @@ button {
 /* Skip-link target: focusable for keyboard users, no visible ring */
 #main:focus {
   outline: none;
+}
+
+/* Browsers without backdrop blur (some in-app/Android browsers) would show
+   sharp text through the translucent nav, so make it solid there. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav,
+  .nav-dropdown {
+    background: var(--bg);
+  }
 }

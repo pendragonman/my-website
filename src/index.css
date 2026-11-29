@@ -10,7 +10,7 @@
   --on-accent: #ffffff;
   --shadow:
     rgba(0, 0, 0, 0.08) 0 10px 15px -3px, rgba(0, 0, 0, 0.04) 0 4px 6px -2px;
-  --nav-bg: rgba(255, 255, 255, 0.6);
+  --nav-bg: rgba(255, 255, 255, 0.85);
 
   --sans: system-ui, "Segoe UI", Roboto, sans-serif;
   --mono: "SF Mono", "Cascadia Code", "Courier New", ui-monospace, monospace;
@@ -38,7 +38,7 @@
     --on-accent: #04211d;
     --shadow:
       rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-    --nav-bg: rgba(14, 20, 22, 0.55);
+    --nav-bg: rgba(14, 20, 22, 0.85);
   }
 }
 
