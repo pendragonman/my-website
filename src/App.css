@@ -445,11 +445,19 @@
   transform: translateY(0);
 }
 
-/* Visible focus indicator for keyboard users */
+/* Visible focus indicator for keyboard users. No border-radius here: the
+   outline already follows each element's own shape, and setting one would
+   turn round icons and pill buttons square while focused. */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
+}
+
+/* Drop the mobile browser's rectangular tap flash; buttons give their own
+   press feedback below, which keeps their shape. */
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
 }
 
 .skip-link:focus-visible {
@@ -939,8 +947,21 @@
   box-shadow: 0 8px 20px -6px var(--accent);
 }
 
+.contact-icon:focus-visible {
+  box-shadow: 0 8px 20px -6px var(--accent);
+}
+
+/* Press feedback that keeps the button's own shape */
+.contact-icon:active,
+.btn:active {
+  transform: scale(0.94);
+  transition-duration: 0.08s;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .contact-icon:hover {
+  .contact-icon:hover,
+  .contact-icon:active,
+  .btn:active {
     transform: none;
   }
 }
