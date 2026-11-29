@@ -6,6 +6,7 @@ export const profile = {
   phoneIntl: "+2349044546360",
   email: "abdussamadowoseni28@gmail.com",
   linkedin: "https://linkedin.com/in/abdul-samad-owoseni",
+  github: "https://github.com/pendragonman",
   resumeUrl: "/Abdul-Samad_Owoseni_CV.pdf",
   summary:
     "Data Science student at the University of Lagos with hands-on experience in Python, data analytics, and machine learning fundamentals. My practical skills have been built through self-learning, community programs including the Mentor To Job Bootcamp and Data Science Nigeria (DSN), and real-world freelance projects. I have a growing interest in artificial intelligence, automation, and emerging AI tools, and I enjoy working on innovative, problem-solving projects. I am looking for an internship where I can contribute to AI-focused work, collaborate with a technical team, and keep growing in a fast-paced environment.",
